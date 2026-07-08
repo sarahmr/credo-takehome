@@ -29,7 +29,7 @@ public class MigrateDataJob(
         var mappedPatients = new List<Patient>();
         var allObservations = new ConcurrentBag<Observation>();
         var observationErrors = new ConcurrentBag<string>();
-        var batchSize = 50;
+        var batchSize = 10;
         
         // intentional limit for this prototype
         var loopLimit = 5;
@@ -107,6 +107,22 @@ public class MigrateDataJob(
                     }
                 });
             
+            var incomingPatientIds = mappedPatients.Select(p => p.Id).ToList();
+            var existingPatientIds = dbContext.Patients
+                .Where(p => incomingPatientIds.Contains(p.Id))
+                .Select(p => p.Id)
+                .ToHashSet();
+            var newPatients = mappedPatients.Where(p => !existingPatientIds.Contains(p.Id)).ToList();
+            dbContext.Patients.AddRange(newPatients);
+
+            var incomingObservationIds = allObservations.Select(o => o.Id).ToList();
+            var existingObservationIds = dbContext.Observations
+                .Where(o => incomingObservationIds.Contains(o.Id))
+                .Select(o => o.Id)
+                .ToHashSet();
+            var newObservations = allObservations.Where(o => !existingObservationIds.Contains(o.Id)).ToList();
+            dbContext.Observations.AddRange(newObservations);
+            
             loopCounter++;
             if (nextLink == null)
             {
@@ -114,22 +130,6 @@ public class MigrateDataJob(
                 break;
             }
         }
-        
-        var incomingPatientIds = mappedPatients.Select(p => p.Id).ToList();
-        var existingPatientIds = dbContext.Patients
-            .Where(p => incomingPatientIds.Contains(p.Id))
-            .Select(p => p.Id)
-            .ToHashSet();
-        var newPatients = mappedPatients.Where(p => !existingPatientIds.Contains(p.Id)).ToList();
-        dbContext.Patients.AddRange(newPatients);
-
-        var incomingObservationIds = allObservations.Select(o => o.Id).ToList();
-        var existingObservationIds = dbContext.Observations
-            .Where(o => incomingObservationIds.Contains(o.Id))
-            .Select(o => o.Id)
-            .ToHashSet();
-        var newObservations = allObservations.Where(o => !existingObservationIds.Contains(o.Id)).ToList();
-        dbContext.Observations.AddRange(newObservations);
 
         await dbContext.SaveChangesAsync();
 

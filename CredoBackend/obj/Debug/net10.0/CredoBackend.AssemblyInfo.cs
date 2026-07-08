@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CredoBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21924a0b8514ef436dab08a19bd9147d2d893ada")]
 [assembly: System.Reflection.AssemblyProductAttribute("CredoBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CredoBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

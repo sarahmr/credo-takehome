@@ -146,3 +146,4 @@
 /Users/sarah/CodeProjects/take-home-interviews/credo/CredoBackend/bin/Debug/net10.0/tr/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 /Users/sarah/CodeProjects/take-home-interviews/credo/CredoBackend/bin/Debug/net10.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 /Users/sarah/CodeProjects/take-home-interviews/credo/CredoBackend/bin/Debug/net10.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+/Users/sarah/CodeProjects/take-home-interviews/credo/CredoBackend/obj/Debug/net10.0/CredoBackend.sourcelink.json
